@@ -36,9 +36,11 @@ public class Goal {
 
     private LocalDate deadline;
 
+    @Builder.Default
     @Column(nullable = false)
     private Integer progress = 0;
 
+    @Builder.Default
     @Column(nullable = false, length = 20)
     private String status = "ACTIVE"; // ACTIVE, COMPLETED, ARCHIVED
 

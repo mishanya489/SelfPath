@@ -43,6 +43,7 @@ public class User {
     @Column(name = "updated_at", nullable = false)
     private OffsetDateTime updatedAt;
 
+    @Builder.Default
     @Column(nullable = false)
     private Boolean enabled = true;
 

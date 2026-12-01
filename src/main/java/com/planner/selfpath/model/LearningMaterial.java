@@ -30,9 +30,11 @@ public class LearningMaterial {
     @Column(length = 500)
     private String url;
 
+    @Builder.Default
     @Column(nullable = false, length = 20)
     private String status = "PLANNED"; // PLANNED, IN_PROGRESS, COMPLETED
 
+    @Builder.Default
     private Integer progress = 0;
 
     @Column(columnDefinition = "TEXT")

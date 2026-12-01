@@ -22,15 +22,19 @@ public class UserSettings {
     @JoinColumn(name = "user_id")
     private User user;
 
+    @Builder.Default
     @Column(length = 20)
     private String theme = "LIGHT";
 
+    @Builder.Default
     @Column(length = 10)
     private String language = "ru";
 
+    @Builder.Default
     @Column(name = "notifications_enabled", nullable = false)
     private Boolean notificationsEnabled = true;
 
+    @Builder.Default
     @Column(length = 50)
     private String timezone = "Europe/Moscow";
 

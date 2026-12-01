@@ -27,6 +27,7 @@ public class Skill {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Builder.Default
     @Column(name = "current_level", nullable = false)
     private Integer currentLevel = 1;
 

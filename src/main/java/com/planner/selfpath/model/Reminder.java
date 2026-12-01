@@ -39,6 +39,7 @@ public class Reminder {
     @Column(name = "days_of_week", length = 20)
     private String daysOfWeek;
 
+    @Builder.Default
     @Column(name = "is_active", nullable = false)
     private Boolean isActive = true;
 

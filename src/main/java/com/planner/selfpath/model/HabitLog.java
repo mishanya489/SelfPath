@@ -30,6 +30,7 @@ public class HabitLog {
     @Column(name = "log_date", nullable = false)
     private LocalDate logDate;
 
+    @Builder.Default
     @Column(nullable = false)
     private Boolean completed = true;
 

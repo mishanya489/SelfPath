@@ -33,12 +33,14 @@ public class Habit {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Builder.Default
     @Column(nullable = false, length = 20)
     private String frequency = "DAILY"; // DAILY, WEEKLY
 
     @Column(name = "target_days")
     private Integer targetDays;
 
+    @Builder.Default
     @Column(name = "is_active", nullable = false)
     private Boolean isActive = true;
 
