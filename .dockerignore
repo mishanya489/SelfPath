@@ -1,0 +1,8 @@
+target
+.git
+.idea
+*.iml
+docs
+*.docx
+README.md
+HELP.md
