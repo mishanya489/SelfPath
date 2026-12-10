@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+<div class="auth-wrap">
+    <a class="auth-brand" th:href="@{/}" href="/">
+        <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22c5.5-2 8-6.5 8-11V7l-8-4-8 4v4c0 4.5 2.5 9 8 11z"/>
+                <path d="m9 12 2 2 4-5"/>
+            </svg>
+        </div>
+        <div class="brand-name">Self<span>Path</span></div>
+    </a>
+
+    <div class="auth-card">
+        <div class="eyebrow">С возвращением</div>
+        <h1>Войдите в свой путь</h1>
+        <p class="page-lead">Продолжайте отслеживать привычки, цели и маленькие победы.</p>
+
+        <div class="alert alert-success" th:if="${param.registered}">
+            <span>Аккаунт создан. Теперь можно войти.</span>
+        </div>
+        <div class="alert alert-error" th:if="${param.error}">
+            <span>Неверное имя пользователя или пароль.</span>
+        </div>
+        <div class="alert alert-error" th:if="${param.logout}">
+            <span>Вы вышли из аккаунта.</span>
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="field">
+                <label for="username">Имя пользователя</label>
+                <input id="username" name="username" type="text" autocomplete="username" placeholder="Например, alex" required>
+            </div>
+            <div class="field">
+                <label for="password">Пароль</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Введите пароль" required>
+            </div>
+            <button type="submit" class="btn-primary full">Войти</button>
+        </form>
+
+        <div class="auth-footer">
+            Нет аккаунта? <a th:href="@{/register}" href="/register">Создать</a>
+        </div>
+    </div>
+    <div class="auth-alt">
+        <a th:href="@{/}" href="/">← На главную</a>
+    </div>
+</div>
+</body>
+</html>

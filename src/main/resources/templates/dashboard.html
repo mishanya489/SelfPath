@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+<header th:replace="~{fragments/header :: nav(active='dashboard')}"></header>
+<main class="page-wrap">
+    <section class="welcome-banner">
+        <div style="position:relative;z-index:1;">
+            <div class="eyebrow">Сводка дня</div>
+            <h1 th:text="'Привет, ' + ${username} + '!'">Привет!</h1>
+            <p>Сегодня хороший день, чтобы сделать маленький шаг вперёд.</p>
+        </div>
+        <div class="welcome-date" style="position:relative;z-index:1;">
+            <span>Сегодня</span>
+            <strong th:text="${#temporals.format(today, 'dd MMMM yyyy')}">дата</strong>
+        </div>
+    </section>
+
+    <div class="grid grid-3">
+        <div class="metric-card">
+            <div>
+                <div class="metric-label">Активных целей</div>
+                <div class="metric-value accent" th:text="${dashboard.activeGoals()}">0</div>
+                <div class="metric-hint">Двигайтесь к важному</div>
+            </div>
+            <div class="metric-icon" style="background:#eaf4ef;color:#2f7d66;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+            </div>
+        </div>
+        <div class="metric-card">
+            <div>
+                <div class="metric-label">Активных привычек</div>
+                <div class="metric-value" th:text="${dashboard.activeHabits()}">0</div>
+                <div class="metric-hint">Регулярность важнее интенсивности</div>
+            </div>
+            <div class="metric-icon" style="background:#fbf3e8;color:#c48a4a;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            </div>
+        </div>
+        <div class="metric-card">
+            <div>
+                <div class="metric-label">Отметок за неделю</div>
+                <div class="metric-value" th:text="${dashboard.logsThisWeek()}">0</div>
+                <div class="metric-hint">Каждая отметка имеет значение</div>
+            </div>
+            <div class="metric-icon" style="background:#eef4fb;color:#5b8fc9;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-2 section">
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Цели</h2>
+                    <p>То, к чему вы идёте</p>
+                </div>
+                <a class="btn btn-secondary btn-sm" th:href="@{/goals}" href="/goals">Все цели</a>
+            </div>
+            <div th:if="${#lists.isEmpty(dashboard.goals())}" class="empty-state">
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+                </div>
+                <div class="empty-title">Пока ни одной цели</div>
+                <p><a th:href="@{/goals}" href="/goals">Добавьте первую</a> — и путь начнётся.</p>
+            </div>
+            <div th:unless="${#lists.isEmpty(dashboard.goals())}">
+                <div th:each="goal : ${dashboard.goals()}" style="padding:16px 0;border-bottom:1px solid #edf0ed;">
+                    <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:10px;">
+                        <div>
+                            <div style="font-weight:700;font-size:0.95rem;" th:text="${goal.title()}">Цель</div>
+                            <div class="muted small" th:text="${goal.categoryName()}">Категория</div>
+                        </div>
+                        <span class="badge badge-green" th:text="${goal.statusLabel()}">Статус</span>
+                    </div>
+                    <div class="progress-row">
+                        <div class="progress"><span th:style="'width:' + ${goal.progress()} + '%'"></span></div>
+                        <span class="progress-pct" th:text="${goal.progress()} + '%'">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Привычки на сегодня</h2>
+                    <p>Маленькие действия каждый день</p>
+                </div>
+                <a class="btn btn-secondary btn-sm" th:href="@{/habits}" href="/habits">Все привычки</a>
+            </div>
+            <div th:if="${#lists.isEmpty(dashboard.habits())}" class="empty-state">
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                </div>
+                <div class="empty-title">Пока ни одной привычки</div>
+                <p><a th:href="@{/habits}" href="/habits">Создайте первую</a> и отметьте её сегодня.</p>
+            </div>
+            <div th:unless="${#lists.isEmpty(dashboard.habits())}">
+                <div th:each="habit : ${dashboard.habits()}" style="display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #edf0ed;">
+                    <div style="width:34px;height:34px;border-radius:10px;background:#f3f8f5;color:#2f7d66;display:grid;place-items:center;flex-shrink:0;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-5"/><circle cx="12" cy="12" r="9"/></svg>
+                    </div>
+                    <div style="flex:1;">
+                        <div style="font-weight:600;font-size:0.92rem;" th:text="${habit.title()}">Привычка</div>
+                        <div class="muted small" th:text="${habit.frequencyLabel()}">Периодичность</div>
+                    </div>
+                    <a class="btn btn-secondary btn-sm" th:href="@{/habits}" href="/habits">Отметить</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-2 section">
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Последние отметки</h2>
+                    <p>Ваши недавние шаги</p>
+                </div>
+            </div>
+            <div th:if="${#lists.isEmpty(dashboard.recentLogs())}" class="empty-state">
+                <div class="empty-title">Отметок пока нет</div>
+                <p>Отметьте привычку — и здесь появится история.</p>
+            </div>
+            <div class="table-wrap" th:unless="${#lists.isEmpty(dashboard.recentLogs())}">
+                <table>
+                    <thead><tr><th>Привычка</th><th>Дата</th><th>Заметка</th></tr></thead>
+                    <tbody>
+                    <tr th:each="log : ${dashboard.recentLogs()}">
+                        <td class="table-title" th:text="${log.habitTitle()}">—</td>
+                        <td class="muted small" th:text="${log.logDate()}">—</td>
+                        <td class="muted small" th:text="${log.note()} ?: '—'">—</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Ближайшие напоминания</h2>
+                    <p>Мягкие ориентиры на день</p>
+                </div>
+                <a class="btn btn-secondary btn-sm" th:href="@{/catalog}" href="/catalog">Настроить</a>
+            </div>
+            <div th:if="${#lists.isEmpty(dashboard.reminders())}" class="empty-state">
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </div>
+                <div class="empty-title">Напоминаний пока нет</div>
+                <p><a th:href="@{/catalog}" href="/catalog">Добавьте первое</a>, чтобы не забывать о важном.</p>
+            </div>
+            <div th:unless="${#lists.isEmpty(dashboard.reminders())}">
+                <div th:each="reminder : ${dashboard.reminders()}" style="display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #edf0ed;">
+                    <div style="width:44px;height:44px;border-radius:12px;background:#fbf3e8;color:#c48a4a;display:grid;place-items:center;font-weight:700;font-size:0.8rem;flex-shrink:0;" th:text="${reminder.remindAt()}">09:00</div>
+                    <div style="flex:1;">
+                        <div style="font-weight:600;font-size:0.92rem;" th:text="${reminder.title()}">—</div>
+                        <div class="muted small" th:text="${reminder.daysLabel()}">—</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/header :: footer}"></footer>
+</body>
+</html>

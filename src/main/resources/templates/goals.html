@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+<header th:replace="~{fragments/header :: nav(active='goals')}"></header>
+<main class="page-wrap">
+    <div class="page-header">
+        <div>
+            <div class="eyebrow">Направление движения</div>
+            <h1>Мои цели</h1>
+            <p class="page-lead">Большие изменения складываются из понятных целей и регулярных шагов.</p>
+        </div>
+        <div class="page-header-actions">
+            <span class="badge badge-green"><span class="status-dot"></span> <span th:text="${#lists.size(goals)}">0</span> целей</span>
+        </div>
+    </div>
+
+    <div class="alert alert-success" th:if="${param.updated}">
+        <span>Прогресс цели обновлён.</span>
+    </div>
+
+    <div class="content-grid">
+        <div class="card" style="position:sticky;top:92px;">
+            <div class="card-header">
+                <div>
+                    <h2>Новая цель</h2>
+                    <p>Сформулируйте, куда хотите прийти</p>
+                </div>
+                <div class="card-icon sand">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+                </div>
+            </div>
+
+            <form th:action="@{/goals}" th:object="${goalRequest}" method="post">
+                <div class="field">
+                    <label for="title">Название</label>
+                    <input id="title" type="text" th:field="*{title}" placeholder="Например, выучить Java" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                </div>
+
+                <div class="field">
+                    <label for="description">Описание</label>
+                    <textarea id="description" th:field="*{description}" placeholder="Что для вас значит эта цель?"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="field">
+                        <label for="categoryName">Категория</label>
+                        <select id="categoryName" th:field="*{categoryName}">
+                            <option value="">Без категории</option>
+                            <option th:each="category : ${categories}" th:value="${category.name()}" th:text="${category.name()}"></option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="deadline">Срок</label>
+                        <input id="deadline" type="date" th:field="*{deadline}">
+                        <div class="form-hint">Необязательно</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary full">Добавить цель</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Список целей</h2>
+                    <p>Ваш прогресс и следующие шаги</p>
+                </div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(goals)}" class="empty-state">
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+                </div>
+                <div class="empty-title">Целей пока нет</div>
+                <p>Добавьте первую — и определите направление.</p>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(goals)}">
+                <div th:each="goal : ${goals}" style="padding:20px 0;border-bottom:1px solid #edf0ed;">
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">
+                        <div style="min-width:0;">
+                            <div style="font-weight:700;font-size:1rem;" th:text="${goal.title()}">—</div>
+                            <div style="display:flex;gap:8px;align-items:center;margin-top:4px;flex-wrap:wrap;">
+                                <span class="tag" th:text="${goal.categoryName()}">—</span>
+                                <span class="muted small" th:if="${goal.deadline()}" th:text="'до ' + ${goal.deadline()}">—</span>
+                            </div>
+                        </div>
+                        <span class="badge badge-green" th:text="${goal.statusLabel()}">—</span>
+                    </div>
+
+                    <div class="progress-row" style="margin-top:16px;">
+                        <div class="progress"><span th:style="'width:' + ${goal.progress()} + '%'"></span></div>
+                        <span class="progress-pct" th:text="${goal.progress()} + '%'">0%</span>
+                    </div>
+
+                    <form class="inline" th:action="@{/goals/{id}/progress(id=${goal.id()})}" method="post" style="margin-top:14px;">
+                        <input type="hidden" name="delta" value="5">
+                        <button type="submit" class="btn btn-secondary btn-sm">+5% прогресса</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/header :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+<header th:replace="~{fragments/header :: nav(active='catalog')}"></header>
+<main class="page-wrap">
+    <div class="page-header">
+        <div>
+            <div class="eyebrow">Пространство роста</div>
+            <h1>Развитие</h1>
+            <p class="page-lead">Навыки, материалы, настроение и напоминания — всё, что помогает двигаться осознанно.</p>
+        </div>
+    </div>
+
+    <div class="alert alert-success" th:if="${param.skillAdded != null or param.materialAdded != null or param.moodSaved != null or param.reminderAdded != null}">
+        <span>Изменения сохранены.</span>
+    </div>
+
+    <div class="grid grid-2">
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Навыки</h2>
+                    <p>То, что вы развиваете</p>
+                </div>
+                <div class="card-icon green">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                </div>
+            </div>
+
+            <form th:action="@{/catalog/skills}" th:object="${skillRequest}" method="post">
+                <div class="form-row">
+                    <div class="field">
+                        <label for="skillName">Название</label>
+                        <input id="skillName" type="text" th:field="*{name}" placeholder="Например, публичные выступления" required>
+                    </div>
+                    <div class="field">
+                        <label for="skillTarget">Целевой уровень</label>
+                        <input id="skillTarget" type="number" min="1" max="10" th:field="*{targetLevel}" placeholder="1–10">
+                    </div>
+                </div>
+                <button type="submit" class="btn-secondary btn-sm">Добавить навык</button>
+            </form>
+
+            <div class="divider"></div>
+
+            <div th:if="${#lists.isEmpty(skills)}" class="empty-state" style="padding:20px 8px;">
+                <div class="empty-title">Навыков пока нет</div>
+                <p>Добавьте первый — и начните отслеживать рост.</p>
+            </div>
+            <div th:unless="${#lists.isEmpty(skills)}">
+                <div th:each="skill : ${skills}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #edf0ed;">
+                    <div>
+                        <div style="font-weight:600;font-size:0.9rem;" th:text="${skill.name()}">—</div>
+                        <div class="muted small">текущий уровень</div>
+                    </div>
+                    <span class="badge badge-green" th:text="${skill.currentLevel()} + ' / ' + ${skill.targetLevel()}">—</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Учебные материалы</h2>
+                    <p>Книги, курсы и статьи</p>
+                </div>
+                <div class="card-icon blue">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+            </div>
+
+            <form th:action="@{/catalog/materials}" th:object="${materialRequest}" method="post">
+                <div class="field">
+                    <label for="materialTitle">Название</label>
+                    <input id="materialTitle" type="text" th:field="*{title}" placeholder="Например, «Атомные привычки»" required>
+                </div>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="materialType">Тип</label>
+                        <select id="materialType" th:field="*{type}">
+                            <option value="COURSE">Курс</option>
+                            <option value="BOOK">Книга</option>
+                            <option value="ARTICLE">Статья</option>
+                            <option value="VIDEO">Видео</option>
+                            <option value="OTHER">Другое</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="materialUrl">Ссылка</label>
+                        <input id="materialUrl" type="url" th:field="*{url}" placeholder="https://...">
+                    </div>
+                </div>
+                <button type="submit" class="btn-secondary btn-sm">Добавить материал</button>
+            </form>
+
+            <div class="divider"></div>
+
+            <div th:if="${#lists.isEmpty(materials)}" class="empty-state" style="padding:20px 8px;">
+                <div class="empty-title">Материалов пока нет</div>
+                <p>Сохраните то, что хотите изучить.</p>
+            </div>
+            <div th:unless="${#lists.isEmpty(materials)}">
+                <div th:each="material : ${materials}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #edf0ed;">
+                    <div>
+                        <div style="font-weight:600;font-size:0.9rem;" th:text="${material.title()}">—</div>
+                        <div class="muted small" th:text="${material.typeLabel()}">—</div>
+                    </div>
+                    <span class="badge badge-gray" th:text="${material.statusLabel()}">—</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-2 section">
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Настроение и энергия</h2>
+                    <p>Как вы себя чувствуете</p>
+                </div>
+                <div class="card-icon rose">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                </div>
+            </div>
+
+            <form th:action="@{/catalog/mood}" th:object="${moodRequest}" method="post">
+                <div class="form-row">
+                    <div class="field">
+                        <label for="moodDate">Дата</label>
+                        <input id="moodDate" type="date" th:field="*{entryDate}" required>
+                    </div>
+                    <div class="field">
+                        <label for="moodScore">Настроение</label>
+                        <input id="moodScore" type="number" min="1" max="10" th:field="*{moodScore}" placeholder="1–10">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="energyScore">Энергия</label>
+                    <input id="energyScore" type="number" min="1" max="10" th:field="*{energyScore}" placeholder="1–10">
+                </div>
+                <div class="field">
+                    <label for="moodNote">Заметка</label>
+                    <input id="moodNote" type="text" th:field="*{note}" placeholder="Что повлияло на состояние?">
+                </div>
+                <button type="submit" class="btn-secondary btn-sm">Сохранить</button>
+            </form>
+
+            <div class="divider"></div>
+
+            <div th:if="${#lists.isEmpty(mood)}" class="empty-state" style="padding:20px 8px;">
+                <div class="empty-title">Записей пока нет</div>
+                <p>Отмечайте состояние, чтобы лучше понимать себя.</p>
+            </div>
+            <div th:unless="${#lists.isEmpty(mood)}">
+                <div th:each="entry : ${mood}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #edf0ed;">
+                    <div>
+                        <div style="font-weight:600;font-size:0.9rem;" th:text="${entry.entryDate()}">—</div>
+                        <div class="muted small" th:text="${entry.note()} ?: 'без заметки'">—</div>
+                    </div>
+                    <span class="badge badge-sand" th:text="${entry.moodScore()} + ' / ' + ${entry.energyScore()}">—</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Напоминания</h2>
+                    <p>Мягкие ориентиры на день</p>
+                </div>
+                <div class="card-icon sand">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </div>
+            </div>
+
+            <form th:action="@{/catalog/reminders}" th:object="${reminderRequest}" method="post">
+                <div class="field">
+                    <label for="reminderTitle">Название</label>
+                    <input id="reminderTitle" type="text" th:field="*{title}" placeholder="Например, вечерняя прогулка" required>
+                </div>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="remindAt">Время</label>
+                        <input id="remindAt" type="time" th:field="*{remindAt}" required>
+                    </div>
+                    <div class="field">
+                        <label for="daysOfWeek">Дни недели</label>
+                        <input id="daysOfWeek" type="text" th:field="*{daysOfWeek}" placeholder="1,3,5">
+                        <div class="form-hint">1 — Пн, 7 — Вс. Пусто — каждый день.</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="habitId">Привычка</label>
+                        <select id="habitId" th:field="*{habitId}">
+                            <option value="">Не привязано</option>
+                            <option th:each="habit : ${habits}" th:value="${habit.id()}" th:text="${habit.title()}"></option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="goalId">Цель</label>
+                        <select id="goalId" th:field="*{goalId}">
+                            <option value="">Не привязано</option>
+                            <option th:each="goal : ${goals}" th:value="${goal.id()}" th:text="${goal.title()}"></option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-secondary btn-sm">Добавить напоминание</button>
+            </form>
+
+            <div class="divider"></div>
+
+            <div th:if="${#lists.isEmpty(reminders)}" class="empty-state" style="padding:20px 8px;">
+                <div class="empty-title">Напоминаний пока нет</div>
+                <p>Добавьте первое, чтобы не забывать о важном.</p>
+            </div>
+            <div th:unless="${#lists.isEmpty(reminders)}">
+                <div th:each="reminder : ${reminders}" style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #edf0ed;">
+                    <div style="width:44px;height:44px;border-radius:12px;background:#fbf3e8;color:#c48a4a;display:grid;place-items:center;font-weight:700;font-size:0.78rem;flex-shrink:0;" th:text="${reminder.remindAt()}">—</div>
+                    <div style="flex:1;">
+                        <div style="font-weight:600;font-size:0.9rem;" th:text="${reminder.title()}">—</div>
+                        <div class="muted small" th:text="${reminder.daysLabel()}">—</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">
+            <div>
+                <h2>История уведомлений</h2>
+                <p>Асинхронная очередь сообщений</p>
+            </div>
+        </div>
+        <div class="card" style="padding:8px 20px;">
+            <div th:if="${#lists.isEmpty(notifications)}" class="empty-state">
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </div>
+                <div class="empty-title">Очередь пуста</div>
+                <p>Уведомления появятся здесь во время напоминаний.</p>
+            </div>
+            <div class="table-wrap" th:unless="${#lists.isEmpty(notifications)}">
+                <table>
+                    <thead><tr><th>Сообщение</th><th>Пользователь</th><th>Статус</th><th>Создано</th></tr></thead>
+                    <tbody>
+                    <tr th:each="notification : ${notifications}">
+                        <td class="table-title" th:text="${notification.message()}">—</td>
+                        <td class="muted small" th:text="${notification.username()}">—</td>
+                        <td><span class="badge badge-green" th:text="${notification.status()}">—</span></td>
+                        <td class="muted small" th:text="${notification.createdAt()}">—</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/header :: footer}"></footer>
+</body>
+</html>

@@ -1,34 +1,131 @@
 <!DOCTYPE html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${title}">SelfPath</title>
-    <style>
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            max-width: 800px;
-            margin: 60px auto;
-            padding: 0 20px;
-            line-height: 1.6;
-            color: #1a1a1a;
-        }
-        h1 { color: #2563eb; }
-        .badge {
-            display: inline-block;
-            background: #dbeafe;
-            color: #1e40af;
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            margin-bottom: 16px;
-        }
-    </style>
-</head>
+<head th:replace="~{fragments/header :: head}"></head>
 <body>
-<div class="badge">Spring Boot 4.2 · Java 21 · PostgreSQL</div>
-<h1>SelfPath</h1>
-<p>Веб-приложение для планирования и отслеживания личного саморазвития.</p>
-<p>Проект успешно запущен.</p>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" th:href="@{/}" href="/">
+            <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22c5.5-2 8-6.5 8-11V7l-8-4-8 4v4c0 4.5 2.5 9 8 11z"/>
+                    <path d="m9 12 2 2 4-5"/>
+                </svg>
+            </div>
+            <div class="brand-name">Self<span>Path</span></div>
+        </a>
+        <div class="header-actions" style="margin-left:auto;">
+            <a class="btn-ghost" th:href="@{/login}" href="/login">Войти</a>
+            <a class="btn btn-primary btn-sm" th:href="@{/register}" href="/register">Начать бесплатно</a>
+        </div>
+    </div>
+</header>
+
+<main class="page-wrap">
+    <section class="hero">
+        <div class="hero-copy">
+            <div class="eyebrow">Личное развитие без хаоса</div>
+            <h1>Маленькие шаги,<br>которые складываются в <em>путь</em></h1>
+            <p class="hero-lead">
+                SelfPath помогает превратить намерения в привычки, а привычки — в реальные изменения.
+                Цели, дневник, навыки и настроение — в одном спокойном пространстве, где видно ваш прогресс.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" th:href="@{/register}" href="/register">Создать аккаунт</a>
+                <a class="btn btn-secondary" th:href="@{/login}" href="/login">У меня уже есть аккаунт</a>
+            </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+            <div class="floating-tag top-right">
+                <div class="tag-icon" style="background:#ecf6f1;color:#2f7d66;">✓</div>
+                <span>+5% к цели</span>
+            </div>
+            <div class="hero-panel">
+                <div class="hero-panel-inner">
+                    <div class="hero-panel-header">
+                        <div>
+                            <div class="hero-panel-title">Ваш день</div>
+                            <div class="hero-panel-date">спокойный прогресс, шаг за шагом</div>
+                        </div>
+                        <span class="badge badge-green">в движении</span>
+                    </div>
+                    <div class="hero-stat-row">
+                        <div class="hero-mini-stat">
+                            <div class="val">3</div>
+                            <div class="lbl">активных цели</div>
+                        </div>
+                        <div class="hero-mini-stat">
+                            <div class="val">5</div>
+                            <div class="lbl">привычек</div>
+                        </div>
+                        <div class="hero-mini-stat">
+                            <div class="val">12</div>
+                            <div class="lbl">отметок за неделю</div>
+                        </div>
+                    </div>
+                    <div class="hero-habit">
+                        <div class="hero-check done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+                        <div class="hero-habit-name">Читать 20 минут</div>
+                        <div class="hero-habit-meta">сегодня</div>
+                    </div>
+                    <div class="hero-habit">
+                        <div class="hero-check done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+                        <div class="hero-habit-name">Утренняя прогулка</div>
+                        <div class="hero-habit-meta">сегодня</div>
+                    </div>
+                    <div class="hero-habit">
+                        <div class="hero-check"></div>
+                        <div class="hero-habit-name">Записать мысли в дневник</div>
+                        <div class="hero-habit-meta">вечером</div>
+                    </div>
+                </div>
+            </div>
+            <div class="floating-tag bottom-left">
+                <div class="tag-icon" style="background:#fbf3e8;color:#c48a4a;">🔥</div>
+                <span>7 дней подряд</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="margin-top: 40px;">
+        <div class="section-title">
+            <div>
+                <div class="eyebrow">Всё в одном месте</div>
+                <h2 style="font-family:'Fraunces',Georgia,serif;font-size:2rem;font-weight:700;">Система, которая работает на вас</h2>
+            </div>
+        </div>
+        <div class="grid grid-4">
+            <div class="feature-card">
+                <div class="feature-icon" style="background:#eaf4ef;color:#2f7d66;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-5"/></svg>
+                </div>
+                <h3>Привычки</h3>
+                <p>Отмечайте выполнение в один клик. Каждая отметка приближает вас к цели автоматически.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background:#fbf3e8;color:#c48a4a;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+                </div>
+                <h3>Цели</h3>
+                <p>Ставьте понятные цели с дедлайном и наблюдайте, как прогресс растёт вместе с вашими действиями.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background:#eef4fb;color:#5b8fc9;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+                </div>
+                <h3>Дневник</h3>
+                <p>Фиксируйте мысли, итоги дня и настроение — чтобы видеть не только результат, но и путь.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background:#f3f0fa;color:#7a6ab8;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                </div>
+                <h3>Рост</h3>
+                <p>Навыки, учебные материалы и напоминания — чтобы развитие было осознанным и регулярным.</p>
+            </div>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/header :: footer}"></footer>
 </body>
 </html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+<header th:replace="~{fragments/header :: nav(active='journal')}"></header>
+<main class="page-wrap">
+    <div class="page-header">
+        <div>
+            <div class="eyebrow">Рефлексия</div>
+            <h1>Дневник</h1>
+            <p class="page-lead">Место, где можно остановиться, выдохнуть и услышать себя.</p>
+        </div>
+        <div class="page-header-actions">
+            <span class="badge badge-sand"><span class="status-dot"></span> <span th:text="${#lists.size(entries)}">0</span> записей</span>
+        </div>
+    </div>
+
+    <div class="alert alert-success" th:if="${param.saved}">
+        <span>Запись сохранена. Спасибо, что уделили время себе.</span>
+    </div>
+
+    <div class="content-grid wide-form">
+        <div class="card" style="position:sticky;top:92px;">
+            <div class="card-header">
+                <div>
+                    <h2>Новая запись</h2>
+                    <p>Что осталось в этом дне?</p>
+                </div>
+                <div class="card-icon blue">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+                </div>
+            </div>
+
+            <form th:action="@{/journal}" th:object="${journalRequest}" method="post">
+                <div class="form-row">
+                    <div class="field">
+                        <label for="entryDate">Дата</label>
+                        <input id="entryDate" type="date" th:field="*{entryDate}" required>
+                    </div>
+                    <div class="field">
+                        <label for="moodScore">Настроение</label>
+                        <input id="moodScore" type="number" min="1" max="10" th:field="*{moodScore}" placeholder="1–10">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="title">Заголовок</label>
+                    <input id="title" type="text" th:field="*{title}" placeholder="О чём эта запись?">
+                </div>
+
+                <div class="field">
+                    <label for="content">Что сделал(а) и что почувствовал(а)?</label>
+                    <textarea id="content" th:field="*{content}" placeholder="Опишите день, мысли и то, что хочется сохранить..." required style="min-height:170px;"></textarea>
+                    <div class="field-error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></div>
+                </div>
+
+                <button type="submit" class="btn-primary full">Сохранить запись</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Записи</h2>
+                    <p>Ваша личная хроника</p>
+                </div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(entries)}" class="empty-state">
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+                </div>
+                <div class="empty-title">Записей пока нет</div>
+                <p>Первая запись — это уже забота о себе.</p>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(entries)}">
+                <div th:each="entry : ${entries}" style="padding:20px 0;border-bottom:1px solid #edf0ed;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px;">
+                        <div class="muted small" th:text="${entry.entryDate()}">—</div>
+                        <span class="badge badge-sand" th:if="${entry.moodScore() != null}" th:text="'настроение ' + ${entry.moodScore()} + '/10'">—</span>
+                    </div>
+                    <div style="font-weight:700;font-size:1rem;margin-bottom:6px;" th:text="${entry.title()} ?: 'Без заголовка'">—</div>
+                    <p style="margin:0;color:#5f6d67;font-size:0.92rem;line-height:1.7;" th:text="${entry.content()}">—</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/header :: footer}"></footer>
+</body>
+</html>
